@@ -1,5 +1,6 @@
 import socket  # importing the socket that will be responsible for the communication
 import os
+from utilities import getfilename 
 
 def findfiles(filename, path=None):
     if path is not None:
@@ -16,8 +17,9 @@ def findfiles(filename, path=None):
     #search for files with specific extension
     for root, dirs, files in os.walk(network_path):
         for file in files:
-            print((os.path.join(root, file)))
-            if file.endswith(extension):
+            print((os.path.join(root, file)))     
+            name = getfilename((os.path.join(root, file)))
+            if name.lower() == filename.lower() and file.endswith(extension):
                 found.append(os.path.join(root, file))
     if found:
         return found 
@@ -45,12 +47,12 @@ def server():
                 if data in ['stop', 'exit', 'end', 'finish', 'close']:
                     break
                 print(f"Data received from the client : {data}")
-                msg = f"Searching for {data} .... "
+                msg = f"Searching..."
                 conn.sendall(msg.encode())
                 files = findfiles(data)
-                if len(files) > 0:
+                if files and len(files) > 0:
                     print("Found related files")
-                    conn.sendall("Found related files..")
+                    conn.sendall("Found related files..".encode())
                     for file in files:
                         conn.sendall(file.encode())
                         print(file)

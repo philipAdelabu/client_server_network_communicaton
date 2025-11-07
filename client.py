@@ -20,10 +20,13 @@ def client():
         client.sendall(message.encode())
         while True:
           data = client.recv(1024).decode('utf-8')
+          if not data:
+             print("Nothing received..")
+             break
           print(f'From server >> {data}')
           if data == 'finish':
              break
-          if data != 'File not found':
+          if data != 'File not found' and data != "Searching...":
              fileurl = data
         print("Enter the filename to search : ")
         message = input(" -> ")
@@ -31,7 +34,8 @@ def client():
     client.close()
 
     # Now is the time to retrieve the file.
-    while True: 
+    print("the fileurl : "+fileurl)
+    while fileurl != "" and len(fileurl) > 2: 
        ans = input("Do you want to retrieve the file [Yes|No]? ")
        if ans.lower()[0] == 'y':
           fileurl = 'file:'+fileurl
