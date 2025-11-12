@@ -16,7 +16,7 @@ def client():
     print("Enter the filename to search : ")
     message = input(" -> ")
     fileurl = ''
-    while message.lower() not in ['stop', 'exit', 'end', 'close']:
+    while message.lower().strip() not in ['stop', 'exit', 'end', 'close, finish']:
         client.sendall(message.encode())
         while True:
           data = client.recv(1024).decode('utf-8')
@@ -24,29 +24,32 @@ def client():
              print("Nothing received..")
              break
           print(f'From server >> {data}')
+          if data != 'File not found' and data != "Searching..." and data != 'finish':
+             fileurl = data
           if data == 'finish':
              break
-          if data != 'File not found' and data != "Searching...":
-             fileurl = data
+        
         print("Enter the filename to search : ")
         message = input(" -> ")
-    client.sendall(message.encode())
+    client.sendall("stop".encode())
     client.close()
 
     # Now is the time to retrieve the file.
-    print("the fileurl : "+fileurl)
-    while fileurl != "" and len(fileurl) > 2: 
+    if fileurl != "" and len(fileurl) > 2: 
        ans = input("Do you want to retrieve the file [Yes|No]? ")
        if ans.lower()[0] == 'y':
+          print("the file url : "+fileurl)
           fileurl = 'file:'+fileurl
-          print(f"file path: {fileurl}")
           filename = getfilename(fileurl)
-          print(f"File name {filename}")
           extension = getextension(fileurl)
+          print(f"file path: {fileurl}")
+          print(f"File name {filename}")
           print("extension: "+ extension)
           urlretrieve(fileurl, "cache_files\\"+filename)
+          print(f"{filename} successfully saved.")
 
-       break
-    
+       
     print('The end of client !!')
+
+
 client()

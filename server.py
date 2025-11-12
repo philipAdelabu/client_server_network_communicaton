@@ -1,29 +1,6 @@
 import socket  # importing the socket that will be responsible for the communication
 import os
-from utilities import getfilename 
-
-def findfiles(filename, path=None):
-    if path is not None:
-        network_path = r""+path
-    else:
-        network_path = r"\\ALGORITHM\Users\user\Documents\Doc"
-    extension = ''
-    for i in range(len(filename) - 1, 0, -1):
-        extension += filename[i]
-        if filename[i] == '.':
-            break
-    extension = extension[::-1]
-    found = []
-    #search for files with specific extension
-    for root, dirs, files in os.walk(network_path):
-        for file in files:
-            print((os.path.join(root, file)))     
-            name = getfilename((os.path.join(root, file)))
-            if name.lower() == filename.lower() and file.endswith(extension):
-                found.append(os.path.join(root, file))
-    if found:
-        return found 
-    return False
+from utilities import findfiles 
 
 
 
@@ -35,16 +12,16 @@ def server():
     socket_server.bind((host, port)) # binding the socket to a port and host.
 
     socket_server.listen(4)
-    print(f"Server listening on {host}:{port}")
-
     try:
         while True:
+            print(f"Server listening on {host}:{port}")
             conn, addr = socket_server.accept()
             print(f" [+] new connection accepted from {addr}")
     
             while True:
                 data = conn.recv(1024).decode('utf-8')
                 if data in ['stop', 'exit', 'end', 'finish', 'close']:
+                    print(f"[-] connection closed with host {addr}")
                     break
                 print(f"Data received from the client : {data}")
                 msg = f"Searching..."
