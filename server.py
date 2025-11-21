@@ -3,7 +3,6 @@ import os
 from utilities import findfiles 
 
 
-
 def server():
     # creating a socket that make use of ip4 address family, and a TCP stream for communication
     socket_server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

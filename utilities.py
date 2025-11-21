@@ -27,7 +27,6 @@ def getfilename(url):
     return filename
 
 
-
 # A function to get all the related files from the remote shared directories. 
 def findfiles(filename, path=None):
     if path is not None:
